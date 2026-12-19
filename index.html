@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fbff">
+  <meta name="description" content="免费空间，也能拥有漂亮的网站。一个轻量、简洁、无需数据库的单文件 HTML 主页示例。">
+  <title>免费空间，也能拥有漂亮的网站｜挖站否</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243a;
+      --muted: #64748b;
+      --blue: #2878f0;
+      --purple: #7650e9;
+      --line: rgba(113, 143, 190, .16);
+      --surface: rgba(255, 255, 255, .78);
+      --shadow: 0 18px 55px rgba(69, 112, 180, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(ellipse at 3% 34%, rgba(191, 220, 255, .34), transparent 30rem),
+        radial-gradient(ellipse at 97% 35%, rgba(224, 207, 255, .34), transparent 31rem),
+        linear-gradient(180deg, #fbfdff 0%, #fff 72%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      border-radius: 13px;
+      background: linear-gradient(145deg, #eaf3ff, #f2edff);
+    }
+
+    .brand-mark svg { width: 25px; height: 25px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      color: #53627a;
+      font-size: 14px;
+    }
+
+    .nav a {
+      padding: 9px 0;
+      transition: color .2s ease;
+    }
+
+    .nav a:hover, .nav a.active { color: var(--blue); }
+
+    .hero {
+      min-height: 490px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      position: relative;
+      isolation: isolate;
+      padding: 70px 0 78px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .hero::before {
+      width: 76%;
+      height: 190px;
+      left: -14%;
+      bottom: 8px;
+      border-radius: 48% 52% 42% 58% / 57% 42% 58% 43%;
+      background: linear-gradient(100deg, rgba(192, 220, 255, .55), rgba(218, 234, 255, .08));
+      transform: rotate(5deg);
+    }
+
+    .hero::after {
+      width: 72%;
+      height: 190px;
+      right: -16%;
+      bottom: 10px;
+      border-radius: 55% 45% 55% 45% / 46% 58% 42% 54%;
+      background: linear-gradient(100deg, rgba(224, 216, 255, .08), rgba(215, 198, 255, .52));
+      transform: rotate(-5deg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      margin-bottom: 23px;
+      border: 1px solid rgba(64, 132, 239, .13);
+      border-radius: 999px;
+      color: #3974c8;
+      background: rgba(255, 255, 255, .72);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .08em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #45c995;
+      box-shadow: 0 0 0 4px rgba(69, 201, 149, .12);
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(39px, 6.2vw, 70px);
+      line-height: 1.18;
+      letter-spacing: -.065em;
+      font-weight: 820;
+    }
+
+    .gradient-text {
+      color: #3978ef;
+      background: linear-gradient(100deg, #2878f0 12%, #6655ed 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro {
+      margin: 24px auto 0;
+      max-width: 650px;
+      color: #53647d;
+      font-size: clamp(15px, 2vw, 19px);
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 25px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 650;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      cursor: pointer;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      color: #fff;
+      background: linear-gradient(105deg, #2878f0, #7650e9);
+      box-shadow: 0 10px 25px rgba(65, 105, 226, .22);
+    }
+
+    .button-primary:hover { box-shadow: 0 14px 30px rgba(65, 105, 226, .3); }
+
+    .button-secondary {
+      color: #344660;
+      border-color: rgba(91, 126, 190, .35);
+      background: rgba(255, 255, 255, .76);
+    }
+
+    .button svg { width: 18px; height: 18px; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      padding: 12px 0 76px;
+    }
+
+    .feature {
+      min-height: 190px;
+      padding: 27px 22px 24px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 55px rgba(69, 112, 180, .13);
+    }
+
+    .feature-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 17px;
+      border-radius: 18px;
+    }
+
+    .feature-icon svg { width: 28px; height: 28px; }
+    .feature:nth-child(1) .feature-icon { color: #2878f0; background: #edf4ff; }
+    .feature:nth-child(2) .feature-icon { color: #21b879; background: #eafaf3; }
+    .feature:nth-child(3) .feature-icon { color: #8053e8; background: #f3edff; }
+
+    .feature h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.025em;
+    }
+
+    .feature p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .about {
+      max-width: 760px;
+      margin: 0 auto 68px;
+      padding: 26px 30px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(110deg, rgba(239, 247, 255, .8), rgba(249, 245, 255, .8));
+    }
+
+    .about h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .about p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+
+    .demo-figure {
+      margin: 20px auto 0;
+      max-width: 700px;
+    }
+
+    .demo-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .source-note {
+      display: none;
+      margin: 15px auto 0;
+      color: #52627a;
+      font-size: 13px;
+    }
+
+    .source-note.visible { display: block; }
+
+    .footer {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      color: #7b8799;
+      font-size: 13px;
+    }
+
+    .footer a {
+      color: #526b91;
+      transition: color .2s ease;
+    }
+
+    .footer a:hover { color: var(--blue); }
+
+    .heart { color: #ef6b91; }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 36px, 520px); }
+      .header { height: 70px; }
+      .brand { font-size: 18px; gap: 9px; }
+      .brand-mark { width: 35px; height: 35px; border-radius: 11px; }
+      .nav { gap: 17px; font-size: 13px; }
+      .hero { min-height: 440px; padding: 62px 0 65px; }
+      .hero::before, .hero::after { height: 135px; width: 95%; }
+      .eyebrow { margin-bottom: 19px; }
+      .intro { margin-top: 19px; }
+      .actions { margin-top: 28px; gap: 10px; }
+      .button { min-height: 48px; padding: 0 19px; font-size: 14px; }
+      .features { grid-template-columns: 1fr; gap: 13px; padding-bottom: 42px; }
+      .feature {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 15px;
+        padding: 18px;
+        text-align: left;
+      }
+      .feature-icon {
+        width: 48px;
+        height: 48px;
+        grid-row: 1 / 3;
+        margin: 0;
+        border-radius: 15px;
+      }
+      .feature-icon svg { width: 24px; height: 24px; }
+      .feature h2 { align-self: end; font-size: 16px; }
+      .feature p { margin-top: 4px; font-size: 13px; }
+      .about { margin-bottom: 42px; padding: 22px 18px; }
+      .footer { min-height: 70px; justify-content: center; text-align: center; flex-wrap: wrap; padding: 17px 0; }
+    }
+
+    @media (max-width: 390px) {
+      .nav { gap: 12px; font-size: 12px; }
+      .brand { font-size: 16px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .button { padding: 0 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header wrap" id="home">
+    <a class="brand" href="#home" aria-label="挖站否首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.2 18.5h10.1a4.2 4.2 0 0 0 .5-8.4A6.1 6.1 0 0 0 6.2 8.7a4.9 4.9 0 0 0 1 9.8Z"/>
+        </svg>
+      </span>
+      <span>挖站否</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a class="active" href="#home">首页</a>
+      <a href="#features">特点</a>
+      <a href="#about">关于</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="main-title">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> 单文件 · 免数据库 · 即传即用</div>
+        <h1 id="main-title">免费空间，也能拥有<br><span class="gradient-text">漂亮的网站</span></h1>
+        <p class="intro">
+          这是挖站否的免费空间演示页。<br>
+          无需数据库，无需复杂配置，上传即可访问。
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#features">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 14.5 3.5 20l5.5-1.5L19.7 7.8a3.2 3.2 0 0 0-4.5-4.5L5 14.5Z"/>
+              <path d="m13.5 5.5 5 5M8 16l-3-3"/>
+            </svg>
+            开始浏览
+          </a>
+          <button class="button button-secondary" id="source-button" type="button" aria-expanded="false" aria-controls="source-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>
+            </svg>
+            查看源码
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features wrap" id="features" aria-label="页面特点">
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>
+          </svg>
+        </div>
+        <h2>免费 · 零成本</h2>
+        <p>使用免费主机，轻松上线</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 3.5C10 3.5 4 8 4 15.5c0 2.5 1.5 4.5 4 4.5 7.5 0 12.5-8 12.5-16.5Z"/>
+            <path d="M3 21c3-5 7-8 12-11"/>
+          </svg>
+        </div>
+        <h2>轻量 · 快速</h2>
+        <p>纯静态页面，打开即用</p>
+      </article>
+
+      <article class="feature">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 21 7l-9 14.5L3 7l9-4.5Z"/>
+            <path d="m3 7 9 5 9-5M12 12v9.5"/>
+          </svg>
+        </div>
+        <h2>简单 · 易修改</h2>
+        <p>一个 HTML 文件即可部署</p>
+      </article>
+    </section>
+
+    <section class="about wrap" id="about">
+      <h2>让免费空间，成为你的展示窗口</h2>
+      <p>这是一个轻量的静态主页示例。你可以替换标题、介绍和链接，把它改成自己的个人主页、项目展示页或学习记录页。</p>
+      <figure class="demo-figure">
+        <img src="./assets/demo.webp" alt="静态网页相对路径资源加载核验卡" width="800" height="220" loading="eager">
+      </figure>
+      <p class="source-note" id="source-note" role="status">当前版本：v1（初始上线版，相对路径图片 ./assets/demo.webp）。电脑浏览器按 Ctrl + U（Mac 按 ⌘ + Option + U）即可查看完整源码。</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© 2026 挖站否 · 分享免费空间与实用建站资源</span>
+    <a href="https://wzfou.com/" target="_blank" rel="noopener noreferrer">访问挖站否 <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <script>
+    (() => {
+      const button = document.getElementById('source-button');
+      const note = document.getElementById('source-note');
+
+      button.addEventListener('click', () => {
+        const isOpen = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!isOpen));
+        note.classList.toggle('visible', !isOpen);
+        if (!isOpen) {
+          document.getElementById('about').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
