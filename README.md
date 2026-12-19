@@ -1,0 +1,1 @@
+# wzfou-static-demo
